@@ -1,0 +1,323 @@
+.loading-page,
+.review-progress {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 12% 95%, #204b5244, transparent 57%),
+    radial-gradient(ellipse at 84% 0%, #ae562124, transparent 50%), #0a0c0e;
+}
+.loading-page {
+  position: relative;
+  isolation: isolate;
+}
+.loading-page:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(#ffffff0a 1px, transparent 1px),
+    linear-gradient(to right, #ffffff0a 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse, #000 20%, transparent 75%);
+}
+.loading-mark {
+  width: 54px;
+  margin-bottom: 18px;
+  color: var(--accent);
+}
+.loading-mark path {
+  animation: layers 1.6s ease-in-out infinite;
+}
+@keyframes layers {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-6px);
+  }
+}
+.loading-title {
+  font: 800 clamp(21px, 3vw, 28px)/1.2 var(--font-brand);
+  letter-spacing: -0.045em;
+}
+.loading-page p,
+.review-progress p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 12px;
+  line-height: 1.7;
+}
+.loading-line {
+  position: relative;
+  overflow: hidden;
+  background: var(--line);
+  height: 2px;
+  width: 180px;
+  margin: 25px auto 0;
+}
+.loading-line:after {
+  content: "";
+  position: absolute;
+  inset: 0 55% 0 0;
+  background: var(--accent);
+  animation: travel 1.4s ease-in-out infinite alternate;
+}
+@keyframes travel {
+  to {
+    transform: translateX(125%);
+  }
+}
+.review-progress {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+  background: #090b0dd9;
+}
+.review-progress > div {
+  padding: 44px 32px;
+  background: var(--glass);
+  backdrop-filter: var(--frost);
+  border-radius: 18px;
+  max-width: 386px;
+}
+.review-progress svg {
+  color: var(--accent);
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 22px;
+}
+.review-progress h2 {
+  font-size: 24px;
+}
+.skeleton i {
+  display: block;
+  height: 10px;
+  border-radius: 6px;
+  background: linear-gradient(100deg, #ffffff0c 33%, #ffffff1a 50%, #ffffff0c 67%) 100% 0 / 300% 100%;
+  animation: sheen 1.8s linear infinite;
+}
+@keyframes sheen {
+  to {
+    background-position: -50% 0;
+  }
+}
+.sk-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 21px 4px;
+}
+.sk-row > div {
+  flex: 1;
+}
+.sk-row > div i:first-child {
+  width: 56%;
+  height: 13px;
+  margin-bottom: 12px;
+}
+.sk-row:nth-child(2n) div i:first-child {
+  width: 68%;
+}
+.skeleton-list .sk-row > i {
+  width: 13%;
+}
+.skeleton .sk-row i.sk-icon {
+  width: 40px;
+  height: 40px;
+  color: #d4d7da;
+}
+.skeleton-list .sk-row > div i:last-child {
+  width: 32%;
+}
+.skeleton-list .sk-row > i:last-child {
+  width: 25px;
+}
+.skeleton-review {
+  width: min(1250px, 90%);
+  margin: 0 auto;
+  padding: 28px 0;
+}
+.skeleton-title {
+  display: grid;
+  gap: 22px;
+  padding-bottom: 35px;
+}
+.skeleton-title i:first-child {
+  width: 24%;
+}
+.skeleton-title i:nth-child(2) {
+  width: 55%;
+  height: 42px;
+  margin-top: 30px;
+}
+.skeleton-title i:last-child {
+  width: 45%;
+  height: 28px;
+}
+.skeleton-review .skeleton-body {
+  display: grid;
+  grid-template-columns: 1fr 32%;
+  gap: 7%;
+}
+.skeleton-original {
+  order: 1;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  margin-top: 22px;
+}
+.skeleton-original i:first-child {
+  height: 18px;
+  width: 42%;
+  margin-bottom: 15px;
+}
+.skeleton-original i:last-child {
+  width: 63%;
+}
+.crumbs {
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  min-width: 0;
+  white-space: nowrap;
+}
+.crumbs > :not(.crumb-project) {
+  flex-shrink: 0;
+}
+.crumbs > svg {
+  opacity: 0.55;
+}
+.crumbs a,
+.crumbs button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+}
+.crumbs .crumb-project {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  max-width: min(38vw, 400px);
+  text-align: left;
+}
+.crumbs [aria-current],
+.crumbs a:hover,
+.crumbs button:hover {
+  color: var(--ink);
+}
+.help-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+.help-btn:hover {
+  color: var(--ink);
+  background: var(--control);
+}
+.toast-host {
+  position: fixed;
+  top: calc(var(--bar-offset) + 4px);
+  right: var(--bar-edge);
+  z-index: 45;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  width: min(370px, calc(100% - 32px));
+  pointer-events: none;
+}
+.toast {
+  justify-self: end;
+  pointer-events: auto;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  max-width: 100%;
+  padding: 12px 10px 12px 16px;
+  background: linear-gradient(112deg, #458a8126, transparent 60%), rgb(29 37 42 / 94%);
+  backdrop-filter: var(--frost);
+  border-radius: 18px;
+  box-shadow: 0 14px 48px #0006;
+  color: #dde5e3;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.toast > svg {
+  color: #89d3bc;
+  flex-shrink: 0;
+  margin-right: 6px;
+}
+.toast > div {
+  min-width: 0;
+}
+.toast strong {
+  display: block;
+  color: var(--ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  margin-bottom: 2px;
+}
+.toast button,
+.toast a {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--muted);
+}
+.toast a {
+  color: #a4e8db;
+}
+.toast :is(button, a):hover {
+  background: var(--control);
+  color: var(--ink);
+}
+@media (max-width: 640px) {
+  .crumbs {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .skeleton-review .skeleton-body {
+    display: block;
+  }
+  .skeleton-original,
+  .skeleton-list .sk-row > i:not(.sk-icon):not(:last-child) {
+    display: none;
+  }
+  .skeleton-title i:nth-child(2) {
+    width: 89%;
+  }
+  .toast-host {
+    right: 16px;
+  }
+}
+
+.recovery {
+  padding: 80px 20px 40px;
+}
+.recovery h1 {
+  font-size: clamp(30px, 4vw, 60px);
+  margin-top: 24px;
+  max-width: 22ch;
+}
+.recovery .actions {
+  justify-content: center;
+  margin-top: 30px;
+}

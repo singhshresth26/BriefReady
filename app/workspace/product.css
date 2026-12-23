@@ -1,0 +1,354 @@
+.project-links,
+.workspace-links,
+.project-links a,
+.command-trigger,
+.account-btn {
+  display: flex;
+  align-items: center;
+}
+.project-links,
+.workspace-links {
+  gap: 4px;
+}
+.project-links,
+.command-trigger {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.project-links {
+  margin-left: clamp(5px, 1.8vw, 32px);
+}
+.project-links a,
+.command-trigger,
+.account-btn {
+  color: #d4d7da;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 400;
+  min-height: 40px;
+  border-radius: 13px;
+  padding: 0 14px;
+}
+.project-links a[aria-current] {
+  background: #ffa55216;
+  color: #ffc081;
+}
+.workspace-links {
+  margin-left: auto;
+  flex: 1;
+  justify-content: flex-end;
+}
+.command-trigger {
+  gap: 11px;
+  font-weight: 400;
+  background: rgb(255 255 255 / 6%);
+  color: #c1c6cb;
+  margin-inline: auto;
+  width: clamp(265px, 25vw, 400px);
+  padding-right: 8px;
+}
+.command-trigger kbd {
+  margin-left: auto;
+  background: var(--control);
+  white-space: nowrap;
+  padding: 4px 7px;
+  font: 400 11px var(--font-sans);
+  border-radius: 7px;
+}
+.account-btn {
+  min-width: 0;
+  margin-left: 9px;
+  border-radius: 30px;
+  padding: 4px 9px 4px 4px;
+  color: var(--ink);
+}
+.account-btn .avatar,
+.account-btn svg {
+  flex-shrink: 0;
+}
+.account-btn svg {
+  color: var(--muted);
+}
+.account-name {
+  max-width: 15ch;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #ffdfb1, #f59b54 85%);
+  color: #391f12;
+  border-radius: 50%;
+  width: 34px;
+  aspect-ratio: 1;
+  font-size: 12px;
+  font-weight: 440;
+}
+.project-links a:hover,
+.account-btn:hover,
+.command-trigger:hover {
+  background: var(--selected);
+  color: var(--ink);
+}
+@media (min-width: 991px) and (max-width: 1240px) {
+  .account-name {
+    max-width: 11ch;
+  }
+  .project-links {
+    margin-left: 0;
+  }
+  .project-links a {
+    padding-inline: 10px;
+  }
+  .command-trigger {
+    width: 265px;
+  }
+}
+@media (max-width: 1140px) {
+  .project-links .quick-new {
+    display: none;
+  }
+  .project-links {
+    margin-left: 0;
+  }
+}
+@media (max-width: 990px) {
+  .account-name,
+  .account-btn svg {
+    display: none;
+  }
+  .account-btn {
+    padding: 3px;
+    margin-left: 0;
+  }
+}
+@media (max-width: 850px) {
+  .command-trigger span,
+  .command-trigger kbd {
+    display: none;
+  }
+  .command-trigger {
+    width: 40px;
+    justify-content: center;
+    border-radius: 50%;
+    padding: 0;
+    margin: 0;
+    color: #d4d7da;
+    background: transparent;
+  }
+  .command-trigger svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+@media (max-width: 600px) {
+  .project-links {
+    display: none;
+  }
+  .workspace-links {
+    gap: 0;
+  }
+}
+@media (max-width: 380px) {
+  .workspace-links > button {
+    min-width: 36px;
+    width: 36px;
+  }
+  .avatar {
+    width: 30px;
+    font-size: 11px;
+  }
+}
+/* Soften content as it scrolls through the gap above the sticky review tabs. */
+@media screen {
+  .workspace::before {
+    content: "";
+    position: fixed;
+    z-index: 28;
+    inset: 0 0 auto;
+    height: calc(var(--bar-offset) + 8px);
+    pointer-events: none;
+    backdrop-filter: blur(12px);
+    background: #0b0e1233;
+    mask-image: linear-gradient(black 82%, transparent);
+  }
+}
+.workspace > .loading-page {
+  min-height: calc(100svh - var(--bar-offset));
+}
+.dashboard > .crumbs,
+.composer-shell > .crumbs,
+.account-crumb {
+  padding-top: 20px;
+}
+.dashboard .dashboard-head {
+  padding-top: clamp(24px, 4vh, 54px);
+}
+.account-crumb,
+.composer-shell > .crumbs {
+  width: min(1100px, 89%);
+  margin: auto;
+}
+.account-crumb {
+  max-width: 1000px;
+}
+.account-crumb + .auth-page,
+.compose.composer {
+  min-height: calc(100svh - var(--bar-offset) - 54px);
+  padding-block: 36px 66px;
+}
+.workspace:has(.auth-page),
+.composer-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.workspace:has(.auth-page) {
+  background:
+    radial-gradient(ellipse at 10% 95%, #25636a77, transparent 60%),
+    radial-gradient(ellipse at 75% 0, #984a213f, transparent 53%), #0a0c0e;
+}
+.workspace:has(.register) {
+  background:
+    radial-gradient(ellipse at 5% 20%, #994e1b45, transparent 54%),
+    radial-gradient(ellipse at 98% 86%, #357d844b, transparent 60%), #0a0c0e;
+}
+.auth-art,
+.composer-shell:before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.auth-art {
+  background:
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(to right, #ffffff08 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: linear-gradient(145deg, #000, transparent 89%);
+}
+.auth-art span {
+  position: absolute;
+  left: -9vw;
+  bottom: -34vw;
+  width: 47vw;
+  aspect-ratio: 1;
+  border-radius: 24%;
+  border: 1px solid #6dbdca50;
+}
+.register .auth-art span {
+  bottom: auto;
+  top: -29vw;
+  left: -14vw;
+  border-radius: 50%;
+  width: 53vw;
+  height: 38vw;
+  border-color: #f3a9653d;
+}
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+.composer-shell {
+  background: radial-gradient(ellipse at 0 15%, #1b51542e, transparent 56%);
+}
+.composer-shell:before {
+  content: "";
+  background: radial-gradient(#b6e0e024 1px, transparent 1.25px) 0 0/20px 20px;
+  mask-image: linear-gradient(150deg, black, transparent 45%);
+}
+.empty-projects {
+  background: radial-gradient(ellipse at 50% 0%, #31717736, transparent 70%), var(--glass);
+  backdrop-filter: var(--frost);
+}
+.empty-projects:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#a4bdc32b 1px, transparent 1.3px) 0 0/16px 16px;
+  mask-image: linear-gradient(black, transparent 67%);
+}
+.empty-art {
+  position: relative;
+  width: 52px;
+  height: 62px;
+  margin: 4px 0 10px;
+}
+.empty-art > * {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px #0006;
+  background: #19282c;
+  transform-origin: bottom;
+}
+.empty-art i:first-child {
+  transform: translateX(-12px) rotate(-19deg);
+}
+.empty-art i:nth-child(2) {
+  transform: translateX(12px) rotate(19deg);
+}
+.empty-art > div {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#263f44, #182327);
+  color: var(--ink);
+  transform: translateY(-6px);
+  box-shadow: 0 8px 13px #0004;
+}
+.save-row {
+  gap: 18px;
+}
+.save-row > [role="status"] {
+  flex-shrink: 0;
+}
+@media (max-width: 850px) {
+  .account-crumb,
+  .composer-shell > .crumbs {
+    max-width: 640px;
+  }
+  .auth-art span {
+    bottom: -45vw;
+    left: -25vw;
+    width: 90vw;
+  }
+  .register .auth-art span {
+    top: -28vw;
+    left: -30vw;
+    width: 95vw;
+    height: 58vw;
+  }
+}
+@media (max-width: 640px) {
+  .account-crumb,
+  .composer-shell > .crumbs {
+    width: calc(100% - 36px);
+  }
+  .account-crumb + .auth-page,
+  .compose.composer {
+    padding-block: 16px 42px;
+  }
+  .account-crumb,
+  .dashboard > .crumbs,
+  .composer-shell > .crumbs {
+    padding-top: 12px;
+  }
+  .review-shell .save-row {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 12px;
+  }
+  .save-row .crumbs {
+    max-width: 100%;
+  }
+  .save-row > [role="status"] {
+    font-size: 11px;
+  }
+
+  .workspace textarea,
+  .workspace input:not([type="checkbox"]) {
+    font-size: 16px;
+  }
+}

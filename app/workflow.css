@@ -1,0 +1,329 @@
+.status-choices,
+.round-label,
+.receipt-link,
+.approval-done,
+.reminder,
+.approval-form label:has([type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.status-choices {
+  margin: 12px 0 21px;
+  gap: 6px;
+}
+.status-choices button {
+  font-size: 12px;
+  padding: 8px 14px;
+  color: var(--muted);
+  border-radius: 30px;
+  background: var(--control);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.status-choices button:hover {
+  background: var(--selected);
+  color: var(--ink);
+}
+.status-choices button[aria-pressed="true"] {
+  color: #f6bd83;
+  background: #ed994a22;
+}
+.pipeline {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.5fr) repeat(4, 1fr);
+  gap: 20px;
+  background: radial-gradient(ellipse at 5% 0%, #27787c36, transparent 68%), var(--glass);
+  backdrop-filter: var(--frost);
+  padding: 22px clamp(16px, 2.8vw, 34px);
+  border-radius: 20px;
+  margin-block: 14px 24px;
+}
+.pipeline dt,
+.round-label,
+.decision-note,
+.review-method,
+.send-reply .hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+.pipeline dd {
+  margin-top: 6px;
+  font-size: clamp(17px, 1.55vw, 23px);
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.pipeline div:first-child dd,
+.decision-note,
+.receipt-link,
+.approval-done,
+.round-label [data-change="Resolved"] {
+  color: #98decb;
+}
+.reminder {
+  font-size: 11px;
+  color: #e7b583;
+  margin-top: 8px;
+  text-align: left;
+  gap: 5px;
+}
+.reminder span {
+  background: var(--control);
+  border-radius: 10px;
+  padding: 4px 8px;
+  color: var(--ink);
+}
+.reminder:hover span {
+  background: var(--selected);
+}
+.review-method {
+  padding-bottom: 14px;
+  line-height: 1.65;
+}
+.review-method summary {
+  width: fit-content;
+  color: #a2c8c6;
+  cursor: pointer;
+}
+.review-method p {
+  margin-top: 7px;
+}
+.conversation-round + .conversation-round {
+  margin-top: 18px;
+}
+.round-label {
+  gap: 5px;
+  line-height: 1.5;
+  white-space: normal;
+  margin-bottom: 6px;
+}
+.round-label span {
+  padding: 2px 7px;
+  border-radius: 8px;
+  background: var(--control);
+  font-size: 10.5px;
+}
+.round-label [data-change="Conflict"] {
+  color: #ff9b91;
+}
+.round-label [data-change="Added work"] {
+  color: #ffc785;
+}
+.source-text button.conflict {
+  text-decoration-color: #ef8b75;
+  background: #ff69511c;
+}
+.source-text button.excluded {
+  text-decoration-color: #a8aec9;
+  color: #b3b9c5;
+}
+.source-text button.added,
+.source-text button.risk {
+  text-decoration-color: var(--accent);
+  background: #e99b4412;
+}
+.source-text button.filtered-phrase {
+  color: #f0c492;
+  background: #cda9781f;
+  border-radius: 7px;
+  padding: 3px 7px;
+  font-size: 12px;
+  text-decoration: none;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  text-align: left;
+}
+.scope-actions,
+.send-reply {
+  margin: 14px 0;
+}
+.decision-change {
+  margin-top: 10px;
+}
+.decision-change summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.decision-change p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.scope-actions .pill.small {
+  font-size: 12px;
+  min-height: 34px;
+  padding: 8px 12px;
+}
+.scope-actions .pill:first-child {
+  background: #70cfaf23;
+  color: #a3e2cc;
+}
+.scope-actions .pill:nth-child(2) {
+  background: #e9832226;
+  color: #efbd89;
+}
+.scope-actions [role="alert"],
+.approval-tools [role="alert"] {
+  color: #fda098;
+}
+.send-reply .actions {
+  gap: 20px;
+}
+.send-reply .hint {
+  margin-top: 5px;
+}
+.preview-evidence {
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.preview-evidence summary {
+  cursor: pointer;
+  text-decoration: underline dashed #86c9b580;
+  text-underline-offset: 4px;
+}
+.preview-evidence summary:hover,
+.preview-evidence[open] summary {
+  color: #8edeca;
+}
+.preview-evidence p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.preview-evidence mark {
+  background: #90ddbd2b;
+  color: #b7f4db;
+}
+.approval-tools {
+  display: grid;
+  gap: 10px;
+  background: linear-gradient(130deg, #5bdcc513, #ffffff06);
+  padding: 16px;
+  border-radius: 16px;
+  min-width: 0;
+}
+.approval-tools > * {
+  min-width: 0;
+}
+.approval-tools .receipt-link {
+  font-size: 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  padding-block: 5px;
+}
+.receipt-link:hover {
+  text-decoration: underline;
+}
+.apply-quote {
+  gap: 4px;
+}
+.apply-quote select {
+  width: 100%;
+}
+.proposal-fields input[type="date"] {
+  font-size: 13px;
+  padding-inline: 9px;
+  min-width: 0;
+}
+.proposal-fields .price-row label {
+  min-width: 0;
+}
+.approval-page {
+  max-width: 810px;
+  width: 92%;
+  margin: auto;
+  padding: calc(var(--bar-offset) + 32px) 0 60px;
+}
+.approval-page .sitebar {
+  max-width: 100%;
+  justify-content: space-between;
+}
+.approval-form,
+.approval-done {
+  padding: clamp(18px, 3vw, 36px);
+  margin-top: 24px;
+  background: var(--glass);
+  box-shadow: var(--lift);
+  border-radius: 20px;
+}
+.approval-form {
+  display: grid;
+  gap: 18px;
+}
+.approval-form h2 {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+.approval-form p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.approval-form input[type="text"] {
+  display: block;
+  width: 100%;
+  background: var(--field);
+  color: var(--ink);
+  padding: 14px;
+  margin-top: 8px;
+  border-radius: 12px;
+}
+.approval-form input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+.approval-form label:has([type="checkbox"]) {
+  flex-wrap: nowrap;
+}
+.approval-form .pill {
+  justify-self: start;
+}
+.paper .signature {
+  break-inside: avoid;
+}
+.paper .signature small {
+  overflow-wrap: anywhere;
+}
+@media screen and (max-width: 850px) {
+  .pipeline {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .pipeline div:first-child {
+    grid-column: 1/-1;
+  }
+  .review-method {
+    padding: 2px 0 8px;
+  }
+  .status-choices {
+    gap: 4px;
+  }
+  .status-choices button {
+    padding: 7px 11px;
+  }
+}
+@media screen and (max-width: 430px) {
+  .proposal-fields .price-row:has([type="date"]) {
+    grid-template-columns: 100%;
+  }
+}
+@media print {
+  .approval-page > :not(.paper) {
+    display: none !important;
+  }
+  .approval-page {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: none;
+  }
+}

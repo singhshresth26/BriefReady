@@ -1,0 +1,171 @@
+.ai-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 39px;
+  padding: 0 17px;
+  border-radius: 24px;
+  color: #ffbf80;
+  font-size: 13px;
+  white-space: nowrap;
+  background: linear-gradient(110deg, #fa972f15, transparent), #ef995516;
+}
+.ai-trigger:hover {
+  background-color: #ef995528;
+}
+.ai-trigger span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #85d9c8;
+}
+.ai-confirm,
+.ai-results {
+  display: grid;
+  gap: 16px;
+}
+.ai-confirm details,
+.ai-results details {
+  background: var(--field);
+  border-radius: 15px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+.ai-confirm summary,
+.ai-results summary,
+.ai-add,
+.ai-result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ai-confirm summary,
+.ai-results summary {
+  padding: 14px 0;
+  list-style: none;
+}
+.ai-confirm summary::-webkit-details-marker,
+.ai-results summary::-webkit-details-marker {
+  display: none;
+}
+:is(.ai-confirm, .ai-results) details[open] summary svg {
+  transform: rotate(180deg);
+}
+.ai-confirm details p {
+  white-space: pre-wrap;
+  max-height: 25svh;
+  overflow: auto;
+  padding-bottom: 16px;
+}
+.ai-confirm .ai-privacy,
+.ai-result-head,
+.ai-add > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.ai-results small,
+.ai-suggestion span {
+  color: #90dacf;
+}
+.ai-confirm label,
+.ai-suggestion label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+.ai-confirm .actions {
+  margin-top: 4px;
+}
+.ai-results {
+  gap: 12px;
+}
+.ai-results .ai-result-head .text-btn {
+  min-height: 32px;
+  color: #ffbf80;
+  padding: 0;
+}
+.ai-results h3 {
+  font-size: 19px;
+  font-weight: 440;
+  margin-top: 4px;
+}
+.ai-results p {
+  font-size: 13px;
+}
+.ai-results h3 + p {
+  margin-top: -6px;
+}
+.ai-results .ai-stale {
+  background: #e3954217;
+  color: #ffbe84;
+  padding: 12px 15px;
+  border-radius: 14px;
+}
+.ai-suggestion {
+  display: grid;
+  gap: 7px;
+  padding: 15px 17px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #89d3c909, transparent), #ffffff08;
+}
+.ai-suggestion label {
+  margin-top: 5px;
+  font-size: 14px;
+}
+.ai-results blockquote {
+  color: #c3cdd1;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.ai-results details div {
+  padding: 0 0 16px;
+}
+.ai-results small {
+  font-size: 12px;
+}
+.ai-add {
+  position: sticky;
+  bottom: calc(-1 * var(--pad));
+  margin: 0 calc(-1 * var(--pad)) calc(-1 * var(--pad));
+  padding: 15px var(--pad);
+  background: rgb(28 35 40 / 95%);
+  backdrop-filter: var(--frost);
+}
+@media (max-width: 700px) {
+  .project-actions:has(.ai-trigger) {
+    gap: 14px;
+  }
+  .ai-trigger {
+    font-size: 12px;
+    min-height: 35px;
+    padding: 0 12px;
+    gap: 6px;
+  }
+}
+@media (max-width: 415px) {
+  .project-actions:has(.ai-trigger) {
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .project-actions:has(.ai-trigger) .pill.small {
+    padding-inline: 11px;
+  }
+  .ai-suggestion {
+    padding: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .project-actions:has(.ai-trigger) .pill svg,
+  .project-actions:has(.ai-trigger) .text-btn svg {
+    display: none;
+  }
+  .ai-result-head {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .ai-add {
+    gap: 5px;
+  }
+}

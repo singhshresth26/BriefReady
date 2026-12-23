@@ -1,0 +1,232 @@
+/* Keep wheel, touch and keyboard scrolling available on every scroll container. */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.route-feedback {
+  position: fixed;
+  z-index: 60;
+  inset: 0 0 auto;
+  pointer-events: none;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 10%, #81dacc 40%, #ffa75a 55%, transparent 90%);
+}
+.route-feedback span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin: var(--bar-offset) auto 0;
+  font-size: 12px;
+  color: var(--ink);
+  background: #1f272def;
+  box-shadow: var(--lift);
+  padding: 11px 17px;
+  border-radius: 22px;
+}
+.pending-label,
+.skeleton-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.4;
+}
+.pending-label svg,
+.skeleton-label svg {
+  flex: none;
+}
+.skeleton-label {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 10px 0;
+}
+.skeleton-label svg,
+.route-feedback svg {
+  color: var(--accent);
+}
+.skeleton-list .sk-row {
+  margin-block: 10px;
+  background: var(--glass);
+  border-radius: 17px;
+  padding: 22px;
+}
+.skeleton-search .sk-row {
+  padding: 10px 12px;
+}
+.skeleton-search .sk-row i:last-child {
+  display: none;
+}
+.skeleton-search .sk-row > div i:first-child {
+  margin-bottom: 0;
+}
+.skeleton-search .skeleton-label {
+  padding-left: 12px;
+}
+.skeleton .sk-icon {
+  border-radius: 12px;
+}
+button[aria-busy="true"]:disabled {
+  cursor: progress;
+  opacity: 0.82;
+}
+@media print {
+  .route-feedback {
+    display: none;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation-duration: 0.14s;
+  }
+  ::view-transition-new(root) {
+    animation-duration: 0.22s;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes open-panel {
+    from {
+      opacity: 0;
+      scale: 0.98;
+      translate: 0 7px;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes wave-drift {
+    to {
+      transform: translateY(6%) scaleY(1.15);
+    }
+  }
+  @keyframes route-sweep {
+    from {
+      background-position: 120% 0;
+    }
+    to {
+      background-position: -120% 0;
+    }
+  }
+  .route-feedback {
+    background-size: 220% 100%;
+    animation: route-sweep 1.5s linear infinite;
+  }
+  .route-feedback span,
+  .toast {
+    animation: rise 0.22s ease-out;
+  }
+  .hero-content {
+    animation: rise 0.55s ease-out;
+  }
+  .hero-base {
+    animation: appear 0.6s ease-out 0.15s backwards;
+  }
+  .footer-wave {
+    animation: wave-drift 8s ease-in-out infinite alternate;
+  }
+  .steps > div:nth-child(2) {
+    transition-delay: 0.06s;
+  }
+  .steps > div:nth-child(3) {
+    transition-delay: 0.12s;
+  }
+  .faq summary svg,
+  .repo-link svg,
+  .footer-bottom svg {
+    transition: transform 0.24s ease;
+  }
+  .faq details[open] p {
+    animation: rise 0.24s ease-out;
+  }
+  .repo-link:hover svg:last-child {
+    transform: translate(2px, -2px);
+  }
+  .footer-bottom a:hover svg {
+    transform: translateY(-3px);
+  }
+  .feature-symbol,
+  .team-initials {
+    transition: translate 0.25s ease;
+  }
+  .footer-team li:hover .team-initials {
+    translate: 0 -3px;
+  }
+  .mobile-nav nav,
+  dialog[open],
+  .review-progress > div {
+    animation: open-panel 0.2s cubic-bezier(0.2, 0.72, 0.3, 1);
+  }
+  dialog[open]::backdrop,
+  .review-progress,
+  .skeleton,
+  .loading-page {
+    animation: appear 0.17s ease-out;
+  }
+  .project-list,
+  .project-deck,
+  .empty-projects,
+  .proposal-page,
+  .review-shell,
+  .compose-left,
+  .compose-right,
+  .answer-wrap > *,
+  .trial > form,
+  .trial-result,
+  #feature-detail article,
+  .review-body [role="tabpanel"] {
+    animation: rise 0.27s cubic-bezier(0.22, 0.78, 0.33, 1);
+  }
+  .save-row [role="status"] > svg,
+  .link-field,
+  .client-link [role="status"],
+  [role="alert"] {
+    animation: appear 0.17s ease-out;
+  }
+  .pill,
+  .avatar,
+  .feature-options button,
+  .tabs button,
+  .project-filters button,
+  .preview-choices button,
+  .segmented button,
+  .answer-chips button {
+    transition:
+      translate 0.18s,
+      color 0.18s,
+      background-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .pill:active:not(:disabled) {
+    translate: 0 1px;
+  }
+  @media (hover: hover) {
+    .pill:hover:not(:disabled):not(:active),
+    .account-btn:hover .avatar {
+      translate: 0 -2px;
+    }
+  }
+}

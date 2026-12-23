@@ -1,0 +1,322 @@
+.public-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+@media (min-width: 641px) {
+  .public-actions .pill.small {
+    min-height: 40px;
+    padding-inline: 20px;
+    font-size: 13px;
+  }
+}
+.login-link {
+  white-space: nowrap;
+  font-weight: 400;
+  font-size: 13px;
+  padding-block: 10px;
+}
+.login-link:hover,
+.subtle-action:hover {
+  color: var(--accent);
+}
+.statement {
+  background: radial-gradient(ellipse at 92% 10%, #2042473b, transparent 54%);
+}
+.statement .how-detail {
+  max-width: 51ch;
+}
+.orbit {
+  right: max(-6%, calc(50% - 755px));
+  top: -6%;
+  height: min(49vw, 585px);
+  opacity: 0.83;
+}
+.orbit svg {
+  width: 100%;
+  height: 100%;
+}
+.try-section {
+  background:
+    radial-gradient(ellipse at 95% 100%, #26565d52, transparent 56%),
+    radial-gradient(ellipse at 69% 0%, #83461b33, transparent 45%), #0e1114;
+}
+.try-section:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#ffffff0b 1px, transparent 1px),
+    linear-gradient(to right, #ffffff0b 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to right, transparent 10%, black);
+}
+.try-layout {
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  gap: 6%;
+  align-items: center;
+}
+.try-layout h2 {
+  font-size: clamp(34px, 3.3vw, 48px);
+  line-height: 1.08;
+}
+.benefits {
+  margin-top: 28px;
+}
+.benefits > div {
+  display: flex;
+  gap: 17px;
+  padding: 19px 0;
+}
+.benefits svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.benefits h3 {
+  font-size: 20px;
+}
+.benefits p {
+  font-size: 13px;
+  max-width: 50ch;
+  margin-top: 6px;
+  line-height: 1.68;
+}
+.trial {
+  scroll-margin-top: clamp(18px, calc(50svh - 300px), 140px);
+  --pad: clamp(20px, 2.5vw, 36px);
+  background: var(--glass);
+  backdrop-filter: var(--frost);
+  box-shadow: 0 26px 60px #0003;
+  border-radius: 20px;
+  padding: 0 var(--pad) var(--pad);
+  min-width: 0;
+}
+.trial-head,
+.trial-bottom,
+.trial-hint,
+.subtle-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+}
+.trial-head {
+  padding: 20px var(--pad);
+  margin: 0 calc(-1 * var(--pad)) 16px;
+  background: #ffffff05;
+  border-radius: inherit;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.trial-head .eyebrow {
+  color: var(--accent);
+}
+.trial label {
+  font: 440 clamp(20px, 1.8vw, 26px)/1.2 var(--font-sans);
+  letter-spacing: -0.03em;
+}
+.trial textarea {
+  width: 100%;
+  display: block;
+  resize: vertical;
+  border-radius: 11px;
+  padding: 17px;
+  line-height: 1.75;
+  margin-top: 18px;
+  background: var(--field);
+  font-size: 15px;
+  min-height: 175px;
+}
+.trial textarea:focus {
+  outline: 1px solid var(--accent);
+  outline-offset: 0;
+}
+.trial-hint {
+  align-items: start;
+  font-size: 11px;
+  margin-top: 13px;
+  margin-bottom: 24px;
+  line-height: 1.55;
+}
+.trial-hint svg {
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+.trial-hint span:last-child {
+  white-space: nowrap;
+  margin-left: auto;
+}
+.trial form > .pill {
+  width: 100%;
+}
+.trial .skeleton-preview {
+  min-height: 350px;
+}
+.preview-choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--field);
+  border-radius: 10px;
+  padding: 4px;
+}
+.preview-choices button {
+  padding: 10px 0;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.preview-choices button:hover {
+  color: var(--ink);
+}
+.preview-choices button[aria-pressed="true"] {
+  color: var(--ink);
+  background: #2d3237;
+}
+.trial-result {
+  margin-block: 14px 26px;
+  min-height: 245px;
+  max-height: 315px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.trial-result p,
+.preview-entry {
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: none;
+  padding: 12px 6px;
+  margin: 0;
+}
+.trial-result .preview-reply {
+  white-space: pre-wrap;
+  color: var(--ink);
+}
+.preview-entry:nth-child(even) {
+  background: #ffffff06;
+  border-radius: 10px;
+}
+.preview-entry small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.preview-task {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.preview-task svg {
+  margin-top: 4px;
+  color: #8ed7c4;
+  flex-shrink: 0;
+}
+.subtle-action {
+  padding-block: 6px;
+}
+.trial-bottom .pill.small {
+  min-height: 41px;
+}
+@media (max-width: 900px) {
+  .public-actions {
+    gap: 14px;
+  }
+  .mobile-nav > button {
+    min-width: 32px;
+    min-height: 36px;
+    display: grid;
+    place-items: center;
+  }
+  .orbit {
+    top: 2%;
+    right: -9%;
+    opacity: 0.46;
+  }
+  .statement .how-detail {
+    max-width: 67%;
+  }
+  .try-layout {
+    grid-template-columns: 100%;
+    gap: 34px;
+    max-width: 620px;
+  }
+  .benefits p {
+    max-width: none;
+  }
+  .trial {
+    scroll-margin-top: 24px;
+    --pad: 28px;
+  }
+}
+@media (max-width: 640px) {
+  .public-actions {
+    gap: 8px;
+  }
+  .public-actions .pill svg {
+    display: none;
+  }
+  .login-link {
+    font-size: 12px;
+  }
+  .orbit {
+    width: 82vw;
+    height: auto;
+    top: 0;
+    right: -28vw;
+    opacity: 0.23;
+  }
+  .statement .how-detail {
+    max-width: none;
+  }
+  .try-layout h2 {
+    font-size: clamp(27px, 7.4vw, 34px);
+  }
+  .trial {
+    --pad: 18px;
+    border-radius: 15px;
+  }
+  .trial textarea {
+    font-size: 16px;
+    line-height: 1.56;
+    padding: 13px;
+  }
+  .trial-head,
+  .subtle-action,
+  .trial-bottom .pill.small {
+    font-size: 11px;
+  }
+  .trial-hint {
+    display: grid;
+    grid-template-columns: auto 1fr;
+  }
+  .trial-hint span:last-child {
+    grid-column: 2;
+  }
+  .trial-result {
+    max-height: 270px;
+  }
+  .trial-bottom {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 375px) {
+  .public-nav {
+    padding-inline: 12px;
+  }
+  .public-actions {
+    gap: 7px;
+  }
+  .login-link {
+    font-size: 11px;
+  }
+  .trial-bottom {
+    flex-direction: column-reverse;
+  }
+  .trial-bottom .pill {
+    width: 100%;
+  }
+}

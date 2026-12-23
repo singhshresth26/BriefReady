@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.scratch/
+package-lock.json
+public/
+test-results/
+playwright-report/
+next-env.d.ts
+coverage/
+docs/artwork.md
+server/.env

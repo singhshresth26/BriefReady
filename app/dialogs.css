@@ -1,0 +1,288 @@
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  --pad: clamp(18px, 4vw, 28px);
+  --glow: #f5a04f1a;
+  --symbol: #ffc081;
+  width: min(460px, calc(100vw - 28px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 26px;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 0 0, var(--glow), transparent 55%),
+    radial-gradient(ellipse at 98% 100%, #4084851a, transparent 50%), rgb(26 31 37 / 90%);
+  backdrop-filter: blur(36px) saturate(125%);
+  box-shadow: 0 30px 110px -12px #020408aa;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+dialog[data-wide="true"] {
+  width: min(550px, calc(100vw - 28px));
+}
+dialog[data-destructive="true"] {
+  --glow: #ef78621a;
+  --symbol: #ffb1a0;
+}
+dialog[data-destructive="true"] .pill.primary {
+  background: #ffac96;
+  color: #321914;
+}
+dialog[data-destructive="true"] .pill.primary:hover {
+  background: #ffc2b1;
+}
+dialog::backdrop {
+  background: rgb(3 6 10 / 62%);
+  backdrop-filter: blur(8px);
+}
+.modal-surface {
+  display: flex;
+  flex-direction: column;
+  max-height: min(90dvh, calc(100dvh - 30px));
+}
+.modal-heading {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: var(--pad) var(--pad) 20px;
+}
+.modal-heading span,
+.modal-heading button {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.modal-heading span {
+  background: var(--glow);
+  color: var(--symbol);
+  width: 39px;
+  height: 39px;
+  border-radius: 14px;
+}
+.modal-heading button {
+  margin-left: auto;
+  background: var(--control);
+  color: #ced4d8;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+.modal-heading button:hover {
+  background: var(--selected);
+  color: white;
+}
+dialog .modal-heading h2 {
+  margin: 0;
+  font-size: clamp(19px, 4vw, 22px);
+  line-height: 1.25;
+  font-weight: 440;
+}
+.modal-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px var(--pad) var(--pad);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.modal-body p {
+  color: #c1c7ca;
+  line-height: 1.7;
+}
+dialog .modal-body > p:first-child {
+  margin-top: 0;
+  font-size: inherit;
+}
+.modal-body [role="alert"] {
+  color: #ffb4a8;
+  margin-block: 10px;
+}
+.modal-body :is(textarea, input, .field-select) {
+  border-radius: 14px;
+  background-color: rgb(2 6 9 / 43%);
+}
+.modal-body .actions {
+  gap: 12px;
+}
+.modal-body .pill.small {
+  min-height: 40px;
+  padding-inline: 19px;
+  font-size: 13px;
+}
+.modal-body .text-btn {
+  min-height: 40px;
+  padding-inline: 8px;
+  font-size: 13px;
+}
+.modal-body .commands button {
+  border-radius: 12px;
+  padding: 13px 15px;
+}
+.modal-body .commands button svg {
+  flex: none;
+}
+.modal-body .commands [data-current="true"] {
+  background: #ffc48312;
+  color: #ffc484;
+}
+.account-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: linear-gradient(116deg, #ffaf5b12, transparent 58%), #ffffff08;
+  border-radius: 19px;
+}
+.account-identity .avatar {
+  flex: none;
+  width: 56px;
+  font-size: 18px;
+  font-weight: 440;
+}
+.account-identity h3 {
+  font-size: 19px;
+  font-weight: 440;
+  line-height: 1.4;
+}
+.account-identity p {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+}
+.account-identity p svg {
+  flex: none;
+}
+.account-actions {
+  margin: 16px 0;
+  display: grid;
+  gap: 2px;
+}
+.account-actions > *,
+.account-logout {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 13px;
+  min-height: 48px;
+  padding: 0 15px;
+  border-radius: 14px;
+}
+.account-actions > *:hover {
+  background: var(--control);
+}
+.account-actions svg {
+  color: #c5cecf;
+}
+.account-actions svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+.account-logout {
+  justify-content: center;
+  min-height: 44px;
+  background: #ff917416;
+  color: #ffbaa8;
+}
+.account-logout:hover {
+  background: #ff917426;
+}
+.modal-body .account-hint {
+  margin: 14px 0;
+  text-align: center;
+  font-size: 12px;
+  color: #b6bdbf;
+}
+.guide summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 16px;
+  gap: 12px;
+  list-style: none;
+  color: var(--ink);
+}
+.guide summary::-webkit-details-marker {
+  display: none;
+}
+.guide details {
+  border-radius: 14px;
+  background: #ffffff08;
+  margin-top: 7px;
+}
+.guide summary svg {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+.guide details[open] summary svg {
+  transform: rotate(180deg);
+}
+.guide details[open] summary,
+.guide summary:hover {
+  color: #ffc081;
+}
+.guide details p {
+  padding: 0 16px 16px;
+  font-size: 13px;
+}
+.guide p a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.guide > p {
+  margin-bottom: 20px;
+  font-size: 13px;
+  line-height: 2;
+}
+.guide kbd {
+  background: var(--control);
+  border-radius: 7px;
+  padding: 4px 7px;
+  white-space: nowrap;
+  color: var(--ink);
+}
+@media (max-width: 500px) {
+  dialog {
+    border-radius: 22px;
+  }
+  .modal-heading {
+    gap: 9px;
+    padding-bottom: 14px;
+  }
+  .modal-heading span {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+  }
+  .modal-body {
+    font-size: 13px;
+  }
+  .account-identity {
+    padding: 14px;
+    gap: 12px;
+  }
+  .account-identity .avatar {
+    width: 44px;
+    font-size: 15px;
+  }
+  .account-identity p {
+    font-size: 12px;
+  }
+  .account-identity p svg {
+    display: none;
+  }
+  .modal-body .pill.small {
+    font-size: 12px;
+    padding-inline: 14px;
+  }
+  .modal-body .actions {
+    gap: 8px;
+  }
+}
